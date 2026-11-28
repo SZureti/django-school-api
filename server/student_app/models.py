@@ -1,14 +1,29 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+
+from .validators import (
+    validate_combination_format,
+    validate_name_format,
+    validate_school_email,
+)
 
 
 class Student(models.Model):
-    name = models.CharField(max_length=255)
-    student_email = models.EmailField(max_length=255, unique=True)
+    name = models.CharField(max_length=255, validators=[validate_name_format])
+    student_email = models.EmailField(
+        max_length=255, unique=True, validators=[validate_school_email]
+    )
     personal_email = models.EmailField(
         max_length=255, unique=True, null=True, blank=True
     )
-    locker_number = models.IntegerField(unique=True, default=110)
-    locker_combination = models.CharField(max_length=255, default="12-12-12")
+    locker_number = models.IntegerField(
+        unique=True,
+        default=110,
+        validators=[MinValueValidator(1), MaxValueValidator(200)],
+    )
+    locker_combination = models.CharField(
+        max_length=255, default="12-12-12", validators=[validate_combination_format]
+    )
     good_student = models.BooleanField(default=True)
 
     def __str__(self):
