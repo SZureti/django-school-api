@@ -1,4 +1,7 @@
 from rest_framework import serializers
+
+from subject_app.serializers import SubjectSerializer
+
 from .models import Student
 
 
@@ -9,6 +12,8 @@ class StudentSerializer(serializers.ModelSerializer):
 
 
 class StudentAllSerializer(serializers.ModelSerializer):
+    subjects = SubjectSerializer(many=True)
+
     class Meta:
         model = Student
         fields = [
