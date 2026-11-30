@@ -18,4 +18,5 @@ class StudentAllSerializer(serializers.ModelSerializer):
             "locker_number",
             "locker_combination",
             "good_student",
+            "subjects",
         ]

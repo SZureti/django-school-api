@@ -25,6 +25,9 @@ class Student(models.Model):
         max_length=255, default="12-12-12", validators=[validate_combination_format]
     )
     good_student = models.BooleanField(default=True)
+    subjects = models.ManyToManyField(
+        "subject_app.Subject", related_name="students", blank=True
+    )
 
     def __str__(self):
         return f"{self.name} - {self.student_email} - {self.locker_number}"
@@ -36,3 +39,15 @@ class Student(models.Model):
     def student_status(self, status):
         self.good_student = status
         self.save()
+
+    def add_subject(self, subject_id):
+        if self.subjects.count() < 8:
+            self.subjects.add(subject_id)
+        else:
+            raise Exception("This students class schedule is full!")
+
+    def remove_subject(self, subject_id):
+        if self.subjects.count() > 0:
+            self.subjects.remove(subject_id)
+        else:
+            raise Exception("This students class schedule is empty!")
